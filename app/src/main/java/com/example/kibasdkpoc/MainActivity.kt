@@ -63,7 +63,6 @@ import com.example.kibasdkpoc.ui.SdkActivity
 import com.example.kibasdkpoc.ui.SdkComposeNavigationActivity
 import com.example.kibasdkpoc.webview.UrlProvider
 import com.example.kibasdkpoc.webview.WebViewActivity
-import com.greencopper.leapmobilesdk.LeapMobileSDK
 import kotlinx.coroutines.launch
 
 private const val CHANNEL_ID = "demo_app_channel_id"
