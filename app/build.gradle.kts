@@ -1,26 +1,33 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+import java.util.Properties
 
 plugins {
-    alias(libs.plugins.conventions.kiba.app)
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.kotlinCompose)
 }
 
-val leapSdkVersion: String = libs.versions.leapmobilesdk.get()
-
 android {
     namespace = "com.example.kibasdkpoc"
-    compileSdk = 36
+    compileSdk = 37
+
+    buildFeatures.buildConfig = true
 
     defaultConfig {
         applicationId = "com.example.kibasdkpoc"
         minSdk = 29
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val localProperties = Properties()
+        val localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.exists()) {
+            localPropertiesFile.inputStream().use { localProperties.load(it) }
+        }
+        val apiKey = localProperties.getProperty("sdkDemo.apiKey") ?: ""
+        buildConfigField("String", "SDK_DEMO_API_KEY", "\"$apiKey\"")
     }
 
     buildTypes {
@@ -40,6 +47,7 @@ android {
         }
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -47,56 +55,27 @@ android {
         jvmToolchain(17)
     }
     buildFeatures {
-		buildConfig = true
         compose = true
-        viewBinding = true
-    }
-
-    applicationVariants.configureEach {
-        outputs.configureEach {
-            (this as BaseVariantOutputImpl).outputFileName =
-                "LeapDemo-sdk${leapSdkVersion}-${name}.apk"
-        }
     }
 }
 
 dependencies {
-    implementation(libs.serializationCore)
-    implementation(libs.google.servicesLocation)
-    implementation(libs.androidx.fragmentKtx)
-    implementation(libs.material)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.androidx.coreKtx)
+    implementation(libs.androidx.lifecycleRuntime)
+    implementation(libs.compose.activity)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.ui)
+    implementation(libs.compose.uiGraphics)
+    implementation(libs.compose.uiToolingPreview)
 
     implementation(libs.leapmobilesdk.core)
-    // Fanatics bundle (same version as mobile-sdk-core). Remove if the app provides assets under content/ itself.
-    implementation(libs.leapmobilesdk.fanaticsBundle)
+    implementation(libs.leapmobilesdk.contentBundle)
 
-    // Compose UI dependencies
-    implementation(platform(libs.compose.bom))
-    implementation(libs.compose.ui)
-    implementation(libs.androidx.ui)
-    implementation(libs.androidx.ui.tooling)
-    implementation(libs.androidx.material)
-    implementation(libs.compose.material.icons.core)
-    implementation(libs.compose.material.icons.extended)
-    implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.compose.material3)
-    implementation(libs.compose.activity)
-    implementation(libs.compose.fragment)
-    implementation(libs.compose.navigation)
-    implementation(libs.compose.lifecycleViewModel)
-    implementation(libs.androidx.appCompat)
+    debugImplementation(libs.compose.uiTooling)
 
-    // Webkit
-    implementation(libs.androidx.webkit)
+    coreLibraryDesugaring(libs.desugaringJdk)
 
 	// Compose UI testing
-	androidTestImplementation(platform(libs.compose.bom))
-	androidTestImplementation(libs.test.composeUiJunit4)
 	debugImplementation(libs.test.composeManifest)
-}
-
-configurations.all {
-	resolutionStrategy {
-		force("androidx.webkit:webkit:1.11.0")
-	}
 }
