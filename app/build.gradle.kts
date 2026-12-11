@@ -1,4 +1,5 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.androidApplication)
@@ -9,6 +10,8 @@ android {
     namespace = "com.example.kibasdkpoc"
     compileSdk = 37
 
+    buildFeatures.buildConfig = true
+
     defaultConfig {
         applicationId = "com.example.kibasdkpoc"
         minSdk = 29
@@ -17,6 +20,14 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val localProperties = Properties()
+        val localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.exists()) {
+            localPropertiesFile.inputStream().use { localProperties.load(it) }
+        }
+        val apiKey = localProperties.getProperty("sdkDemo.apiKey") ?: ""
+        buildConfigField("String", "SDK_DEMO_API_KEY", "\"$apiKey\"")
     }
 
     buildTypes {
@@ -59,7 +70,7 @@ dependencies {
     implementation(libs.compose.uiToolingPreview)
 
     implementation(libs.leapmobilesdk.core)
-    implementation(libs.leapmobilesdk.fanaticsBundle)
+    implementation(libs.leapmobilesdk.contentBundle)
 
     debugImplementation(libs.compose.uiTooling)
 

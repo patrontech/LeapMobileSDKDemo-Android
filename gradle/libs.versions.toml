@@ -5,7 +5,7 @@ compileSdk = "36"
 minSdk = "29"
 gradle = "9.3.2"
 kotlin = "2.2.10" # When updating, must also update the gradle-plugin value in buildSrc/build.gradle.kts
-desugaring = "2.1.4"
+desugaring = "2.1.5"
 
 androidx-lifecycle = "2.9.4"
 androidx-coreKtx = "1.17.0"
@@ -15,8 +15,8 @@ compose-material = "1.4.0"
 firebase-crashlyticsPlugin = "3.0.6"
 firebase-performancePlugin = "1.4.2"
 google-services = "4.4.3"
-leapmobilesdk = "1.69.2"
-leapmobilebundle = "1.0.11"
+leapmobilesdk = "beta-5"
+leapmobilebundle = "719"
 
 # Tests
 junitAndroid = "1.12.0.0"
@@ -44,7 +44,7 @@ firebase-performancePlugin = { group = "com.google.firebase", name = "perf-plugi
 google-services = { group = "com.google.gms", name = "google-services", version.ref = "google-services" }
 
 leapmobilesdk-core = { group = "tech.leapevent", name = "leapmobile", version.ref = "leapmobilesdk" }
-leapmobilesdk-fanaticsBundle = { group = "tech.leapevent", name = "mobile-sdk-fanatics-bundle", version.ref = "leapmobilebundle" }
+leapmobilesdk-contentBundle = { group = "tech.leapevent", name = "content.jennakibo-2021", version.ref = "leapmobilebundle" }
 
 test-junitAndroid = { group = "de.mannodermaus.gradle.plugins", name = "android-junit5", version.ref = "junitAndroid" }
 test-jacoco = { group = "org.jacoco", name = "org.jacoco.core", version.ref = "jacoco" }

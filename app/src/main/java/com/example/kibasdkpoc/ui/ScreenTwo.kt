@@ -12,10 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.kibasdkpoc.R
 import com.example.kibasdkpoc.designsystem.DemoButtons
 import com.example.kibasdkpoc.theme.KibaSdkPocTheme
 
@@ -32,19 +30,19 @@ public fun ScreenTwo(
 		horizontalAlignment = Alignment.CenterHorizontally,
 	) {
 		Text(
-			text = stringResource(R.string.screen_two_title),
+			text = "Screen Two",
 			style = MaterialTheme.typography.headlineMedium,
 			color = MaterialTheme.colorScheme.onBackground,
 		)
 		Spacer(modifier = Modifier.height(16.dp))
 		Text(
-			text = stringResource(R.string.screen_two_description),
+			text = "This simulates navigating away from the SDK screen.\\nPress back to return and verify SDK content restores.",
 			style = MaterialTheme.typography.bodyLarge,
 			color = MaterialTheme.colorScheme.onBackground,
 		)
 		Spacer(modifier = Modifier.height(32.dp))
 		DemoButtons(
-			buttonText = stringResource(R.string.go_back_to_sdk),
+			buttonText = "Go Back to SDK",
 			onClick = onBack,
 		)
 	}

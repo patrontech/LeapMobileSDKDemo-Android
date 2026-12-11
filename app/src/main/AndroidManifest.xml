@@ -12,7 +12,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH" />
 
     <application
-        android:name=".SdkPocApplication"
+        android:name=".SDKDemoApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -21,23 +21,6 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.KIBASDKPOC">
-        <activity
-            android:name=".ui.SdkComposeNavigationActivity"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:parentActivityName=".MainActivity"
-            android:theme="@style/Theme.KIBASDKPOC.NoToolbar">
-
-            <!-- Deeplinking -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="@string/fanatics_deeplink_scheme" />
-            </intent-filter>
-        </activity>
 
         <activity
             android:name=".MainActivity"
@@ -48,16 +31,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".webview.WebViewActivity"
-            android:exported="false"
-            android:theme="@style/Theme.KIBASDKPOC" />
-        <activity
-            android:name=".deeplink.DeepLinkActivity"
-            android:exported="true"
-            android:theme="@style/Theme.KIBASDKPOC.NoToolbar">
             <!-- Deeplinking -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -65,9 +38,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="@string/sample_app_deeplink_scheme" />
+                <data android:scheme="@string/demo_deeplink_scheme" />
             </intent-filter>
         </activity>
+
     </application>
 
 </manifest>
