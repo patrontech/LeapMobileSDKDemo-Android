@@ -1,13 +1,13 @@
 package com.example.kibasdkpoc.analytics
 
-import com.greencopper.leapmobilesdk.core.metrics.events.screenName
-import com.greencopper.leapmobilesdk.core.metrics.events.screenView
-import com.greencopper.leapmobilesdk.core.metrics.labels.EventName
-import com.greencopper.leapmobilesdk.core.metrics.labels.EventParameter
-import com.greencopper.leapmobilesdk.core.metrics.labels.MappedMetrics
-import com.greencopper.leapmobilesdk.core.metrics.labels.itemId
-import com.greencopper.leapmobilesdk.core.metrics.labels.itemName
-import com.greencopper.leapmobilesdk.core.metrics.provider.MappedProvider
+import com.greencopper.leapmobile.core.metrics.events.screenName
+import com.greencopper.leapmobile.core.metrics.events.screenView
+import com.greencopper.leapmobile.core.metrics.labels.EventName
+import com.greencopper.leapmobile.core.metrics.labels.EventParameter
+import com.greencopper.leapmobile.core.metrics.labels.MappedMetrics
+import com.greencopper.leapmobile.core.metrics.labels.itemId
+import com.greencopper.leapmobile.core.metrics.labels.itemName
+import com.greencopper.leapmobile.core.metrics.provider.MappedProvider
 
 public data class MyScreenViewEvent(
     val screenName: String

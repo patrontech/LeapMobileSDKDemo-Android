@@ -1,13 +1,13 @@
 package com.example.kibasdkpoc.analytics
 
-import com.greencopper.leapmobilesdk.core.metrics.labels.EventName
-import com.greencopper.leapmobilesdk.core.metrics.labels.EventParameter
-import com.greencopper.leapmobilesdk.core.metrics.labels.UserProperty
-import com.greencopper.leapmobilesdk.core.metrics.provider.MappedProvider
-import com.greencopper.leapmobilesdk.core.metrics.provider.Provider
-import com.greencopper.leapmobilesdk.core.metrics.provider.default
+import com.greencopper.leapmobile.core.metrics.labels.EventName
+import com.greencopper.leapmobile.core.metrics.labels.EventParameter
+import com.greencopper.leapmobile.core.metrics.labels.UserProperty
+import com.greencopper.leapmobile.core.metrics.provider.MappedProvider
+import com.greencopper.leapmobile.core.metrics.provider.Provider
+import com.greencopper.leapmobile.core.metrics.provider.default
 
-public class MyAnalyticsProvider : MappedProvider {
+class MyAnalyticsProvider : MappedProvider {
     override val name: Provider = Provider("my_provider")
 
     override fun enable() {

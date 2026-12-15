@@ -21,17 +21,6 @@ buildscript {
         classpath(libs.test.junitAndroid)
         classpath(libs.test.jacoco)
     }
-
-    // Force everything to use the same jacoco version
-    configurations.all {
-        resolutionStrategy {
-            eachDependency {
-                if ("org.jacoco" == requested.group) {
-                    useVersion("0.8.12")
-                }
-            }
-        }
-    }
 }
 
 allprojects {
@@ -41,7 +30,7 @@ allprojects {
         mavenCentral()
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/patrontech/LeapMobileSDK-Android/")
+            url = uri("https://maven.pkg.github.com/patrontech/KIBA-Library/")
             credentials {
                 username = rootProject.githubUser
                 password = rootProject.githubToken
