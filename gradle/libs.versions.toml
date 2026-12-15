@@ -15,8 +15,8 @@ compose-material = "1.4.0"
 firebase-crashlyticsPlugin = "3.0.6"
 firebase-performancePlugin = "1.4.2"
 google-services = "4.4.3"
-leapmobilesdk = "beta-5"
-leapmobilebundle = "719"
+leapmobilesdk = "beta-7"
+leapmobilebundle = "882"
 
 # Tests
 junitAndroid = "1.12.0.0"
@@ -44,7 +44,8 @@ firebase-performancePlugin = { group = "com.google.firebase", name = "perf-plugi
 google-services = { group = "com.google.gms", name = "google-services", version.ref = "google-services" }
 
 leapmobilesdk-core = { group = "tech.leapevent", name = "leapmobile", version.ref = "leapmobilesdk" }
-leapmobilesdk-contentBundle = { group = "tech.leapevent", name = "content.jennakibo-2021", version.ref = "leapmobilebundle" }
+leapmobilesdk-maps = { group = "tech.leapevent", name = "maps", version.ref = "leapmobilesdk" }
+leapmobilesdk-contentBundle = { group = "tech.leapevent", name = "content.activations-2025", version.ref = "leapmobilebundle" }
 
 test-junitAndroid = { group = "de.mannodermaus.gradle.plugins", name = "android-junit5", version.ref = "junitAndroid" }
 test-jacoco = { group = "org.jacoco", name = "org.jacoco.core", version.ref = "jacoco" }

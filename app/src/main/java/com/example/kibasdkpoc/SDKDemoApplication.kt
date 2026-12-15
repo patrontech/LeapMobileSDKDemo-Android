@@ -15,7 +15,7 @@ class SDKDemoApplication : Application() {
             this,
             BuildConfig.SDK_DEMO_API_KEY,
             logging = HostLoggingConfiguration(),
-            metrics = MyAnalyticsProvider()
+            metrics = MyAnalyticsProvider(),
         )
     }
 }

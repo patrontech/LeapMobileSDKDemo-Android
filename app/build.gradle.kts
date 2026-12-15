@@ -1,4 +1,3 @@
-import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import java.util.Properties
 
 plugins {
@@ -70,6 +69,7 @@ dependencies {
     implementation(libs.compose.uiToolingPreview)
 
     implementation(libs.leapmobilesdk.core)
+    implementation(libs.leapmobilesdk.maps)
     implementation(libs.leapmobilesdk.contentBundle)
 
     debugImplementation(libs.compose.uiTooling)
